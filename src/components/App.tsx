@@ -3,6 +3,7 @@ import { TabProvider, useTabContext } from '../context/TabContext'
 import { Header } from './Header'
 import { InputForm } from './InputForm'
 import { TabList } from './TabList'
+import { CategorySidebar } from './CategorySidebar'
 
 function AppContent() {
   const { tabs, filteredTabs, allCategories, showArchived, setShowArchived } = useTabContext()
@@ -58,36 +59,42 @@ function AppContent() {
         {/* Header */}
         <Header />
 
-        {/* Main Content */}
-        <main className="max-w-7xl mx-auto px-6 py-8">
-          <div className="space-y-6">
-            {/* Input Form */}
-            <InputForm />
+        {/* Main Content with Sidebar Layout */}
+        <div className="max-w-7xl mx-auto px-6 py-8 flex gap-6">
+          {/* Main Content Area */}
+          <main className="flex-1 min-w-0">
+            <div className="space-y-6">
+              {/* Input Form */}
+              <InputForm />
 
-            {/* View Toggle and Tab List */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-sm text-terminal-green-bright">
-                    <span className="text-glow">&gt;</span> {showArchived ? 'ARCHIVED TABS' : 'PARKED TABS'} ({filteredTabs.length})
-                  </h2>
-                  <button
-                    onClick={() => setShowArchived(!showArchived)}
-                    className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
-                  >
-                    [{showArchived ? 'VIEW ACTIVE' : 'VIEW ARCHIVE'}]
-                  </button>
-                </div>
-                {tabs.length > 0 && (
-                  <div className="text-xs text-terminal-green-dim/60">
-                    {tabs.filter(t => !t.isArchived).length} active | {tabs.filter(t => t.isArchived).length} archived
+              {/* View Toggle and Tab List */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <h2 className="text-sm text-terminal-green-bright">
+                      <span className="text-glow">&gt;</span> {showArchived ? 'ARCHIVED TABS' : 'PARKED TABS'} ({filteredTabs.length})
+                    </h2>
+                    <button
+                      onClick={() => setShowArchived(!showArchived)}
+                      className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+                    >
+                      [{showArchived ? 'VIEW ACTIVE' : 'VIEW ARCHIVE'}]
+                    </button>
                   </div>
-                )}
+                  {tabs.length > 0 && (
+                    <div className="text-xs text-terminal-green-dim/60">
+                      {tabs.filter(t => !t.isArchived).length} active | {tabs.filter(t => t.isArchived).length} archived
+                    </div>
+                  )}
+                </div>
+                <TabList tabs={filteredTabs} />
               </div>
-              <TabList tabs={filteredTabs} />
             </div>
-          </div>
-        </main>
+          </main>
+
+          {/* Category Sidebar */}
+          <CategorySidebar />
+        </div>
 
         {/* Footer */}
         <footer className="fixed bottom-0 left-0 right-0 border-t border-terminal-green/30 bg-terminal-bg/90 backdrop-blur-sm px-6 py-2">

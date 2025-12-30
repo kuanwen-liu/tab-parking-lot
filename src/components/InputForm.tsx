@@ -1,15 +1,17 @@
 import { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { useTabContext } from '../context/TabContext';
 import { isValidUrl } from '../utils/urlUtils';
+import { PREDEFINED_CATEGORIES } from '../utils/constants';
 
 export function InputForm() {
-  const { createTab } = useTabContext();
+  const { createTab, allCategories } = useTabContext();
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [notes, setNotes] = useState('');
   const [categories, setCategories] = useState('');
   const [error, setError] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showCategorySuggestions, setShowCategorySuggestions] = useState(false);
   const urlInputRef = useRef<HTMLInputElement>(null);
 
   // Focus URL input on mount
@@ -77,6 +79,21 @@ export function InputForm() {
     }
   };
 
+  const handleAddCategory = (category: string) => {
+    const currentCats = categories.split(',').map(c => c.trim()).filter(c => c.length > 0);
+    if (!currentCats.includes(category)) {
+      const newCategories = [...currentCats, category].join(', ');
+      setCategories(newCategories);
+    }
+    setShowCategorySuggestions(false);
+  };
+
+  // Combine predefined and existing categories for suggestions
+  const allSuggestions = [
+    ...PREDEFINED_CATEGORIES,
+    ...allCategories.map(c => c.name).filter(name => !PREDEFINED_CATEGORIES.includes(name as any))
+  ];
+
   return (
     <div className="border border-terminal-green/30 p-6 space-y-4">
       {/* URL Input - Primary */}
@@ -126,10 +143,19 @@ export function InputForm() {
           </div>
 
           {/* Categories */}
-          <div className="space-y-1">
-            <label className="block text-xs text-terminal-green-dim">
-              Categories (comma-separated):
-            </label>
+          <div className="space-y-1 relative">
+            <div className="flex items-center justify-between">
+              <label className="block text-xs text-terminal-green-dim">
+                Categories (comma-separated):
+              </label>
+              <button
+                type="button"
+                onClick={() => setShowCategorySuggestions(!showCategorySuggestions)}
+                className="text-xs text-terminal-green-dim hover:text-terminal-green"
+              >
+                [{showCategorySuggestions ? 'HIDE' : 'SHOW'} SUGGESTIONS]
+              </button>
+            </div>
             <input
               type="text"
               value={categories}
@@ -138,6 +164,25 @@ export function InputForm() {
               placeholder="Work, Research, Read Later"
               className="w-full bg-terminal-bg border border-terminal-green/30 px-3 py-1.5 text-sm text-terminal-green font-mono focus:border-terminal-green/60 focus:outline-none placeholder:text-terminal-green-dim/30"
             />
+
+            {/* Category Suggestions */}
+            {showCategorySuggestions && allSuggestions.length > 0 && (
+              <div className="mt-2 border border-terminal-green/30 p-2 bg-terminal-bg">
+                <div className="text-xs text-terminal-green-dim mb-2">Click to add:</div>
+                <div className="flex flex-wrap gap-2">
+                  {allSuggestions.map((cat, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleAddCategory(cat)}
+                      className="text-xs px-2 py-1 border border-terminal-green/40 text-terminal-green hover:bg-terminal-green/10 transition-colors"
+                    >
+                      #{cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Notes */}

@@ -11,8 +11,10 @@ interface TabItemProps {
 }
 
 export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false }: TabItemProps) {
-  const { updateTab, deleteTab, archiveTab, restoreTab } = useTabContext();
+  const { updateTab, deleteTab, archiveTab, restoreTab, allCategories } = useTabContext();
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isEditingCategories, setIsEditingCategories] = useState(false);
+  const [editedCategories, setEditedCategories] = useState('');
 
   const handleOpen = () => {
     try {
@@ -35,6 +37,26 @@ export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = fals
     if (window.confirm(`Delete tab: ${tab.title}?`)) {
       deleteTab(tab.id);
     }
+  };
+
+  const handleStartEditCategories = () => {
+    setEditedCategories(tab.categories.join(', '));
+    setIsEditingCategories(true);
+  };
+
+  const handleSaveCategories = () => {
+    const newCategories = editedCategories
+      .split(',')
+      .map(cat => cat.trim())
+      .filter(cat => cat.length > 0);
+
+    updateTab(tab.id, { categories: newCategories });
+    setIsEditingCategories(false);
+  };
+
+  const handleCancelEditCategories = () => {
+    setIsEditingCategories(false);
+    setEditedCategories('');
   };
 
   const formatDate = (dateString: string) => {
@@ -89,8 +111,8 @@ export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = fals
           </div>
 
           {/* Categories */}
-          {tab.categories.length > 0 && (
-            <div className="mt-2 ml-7 flex gap-2 flex-wrap">
+          {tab.categories.length > 0 && !isEditingCategories && (
+            <div className="mt-2 ml-7 flex gap-2 flex-wrap items-center">
               {tab.categories.map((cat, idx) => (
                 <span
                   key={idx}
@@ -99,6 +121,41 @@ export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = fals
                   #{cat}
                 </span>
               ))}
+              <button
+                onClick={handleStartEditCategories}
+                className="text-xs text-terminal-green-dim hover:text-terminal-green"
+                title="Edit categories"
+              >
+                [EDIT]
+              </button>
+            </div>
+          )}
+
+          {/* Edit Categories Form */}
+          {isEditingCategories && (
+            <div className="mt-2 ml-7 space-y-2">
+              <input
+                type="text"
+                value={editedCategories}
+                onChange={(e) => setEditedCategories(e.target.value)}
+                placeholder="Work, Research, Read Later"
+                className="w-full bg-terminal-bg border border-terminal-green/40 px-2 py-1 text-xs text-terminal-green font-mono focus:border-terminal-green focus:outline-none"
+                autoFocus
+              />
+              <div className="flex gap-2">
+                <button
+                  onClick={handleSaveCategories}
+                  className="cli-button text-xs hover:bg-terminal-green/10"
+                >
+                  [SAVE]
+                </button>
+                <button
+                  onClick={handleCancelEditCategories}
+                  className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5"
+                >
+                  [CANCEL]
+                </button>
+              </div>
             </div>
           )}
           </div>
