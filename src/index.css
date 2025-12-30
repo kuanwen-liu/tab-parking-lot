@@ -1,68 +1,253 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+@layer base {
+  * {
+    @apply border-terminal-green/20;
+  }
+  
+  body {
+    @apply bg-terminal-bg text-terminal-green font-mono;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  /* CRT Scanline Overlay - Authentic horizontal scan lines */
+  .scanlines::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.8;
+  }
+
+  /* CRT Screen Curvature - Subtle barrel distortion */
+  .crt-screen {
+    position: relative;
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 10px rgba(0, 255, 0, 0.1),
+      0 0 40px rgba(0, 255, 0, 0.05);
+  }
+
+  .crt-screen::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 60%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Phosphor Glow Effect - Authentic CRT phosphor persistence */
+  .text-glow {
+    text-shadow:
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 15px currentColor,
+      0 0 20px rgba(0, 255, 0, 0.5);
+    filter: contrast(1.1);
+  }
+
+  .text-glow-strong {
+    text-shadow:
+      0 0 7px currentColor,
+      0 0 10px currentColor,
+      0 0 21px currentColor,
+      0 0 42px rgba(0, 255, 0, 0.8),
+      0 0 82px rgba(0, 255, 0, 0.5);
+  }
+
+  /* Blinking Cursor Animation - Classic terminal cursor */
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0;
+    }
+  }
+
+  /* CRT Flicker Effect - Subtle screen flicker */
+  .crt-flicker {
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.97;
+    }
+  }
+
+  /* Scan Line Animation - Moving scan line */
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 255, 0, 0.3),
+      transparent
+    );
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 998;
+  }
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  /* Terminal Input Prompt Style */
+  .terminal-prompt {
+    @apply relative pl-6;
+  }
+
+  .terminal-prompt::before {
+    content: ">";
+    @apply absolute left-0 text-terminal-green-bright;
+  }
+
+  /* CLI Button Style */
+  .cli-button {
+    @apply px-3 py-1 bg-transparent border border-terminal-green text-terminal-green;
+    @apply hover:bg-terminal-green hover:text-terminal-bg transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-terminal-green focus:ring-offset-2 focus:ring-offset-terminal-bg;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .cli-button:active {
+    @apply bg-terminal-green-dim;
+  }
+
+  /* CRT Noise/Grain Texture */
+  .crt-noise {
+    background-image: 
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='6.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Terminal Boot Sequence */
+  @keyframes boot-sequence {
+    0% {
+      opacity: 0;
+      transform: scale(1.02);
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .boot-animation {
+    animation: boot-sequence 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Monospace Number Tabular */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Selection Style */
+  ::selection {
+    background: rgba(0, 255, 0, 0.3);
+    color: #00ff00;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0e0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00aa00;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00ff00;
+  }
+}
+
+/* Custom Font Rendering for Crisp Terminal Text */
+body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+/* Prevent text selection on UI elements */
+button, .cli-button {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+/* Input fields terminal style */
+input[type="text"],
+input[type="url"],
+textarea {
+  @apply bg-transparent border-b border-terminal-green text-terminal-green;
+  @apply focus:outline-none focus:border-terminal-green-bright;
+  @apply placeholder-terminal-green-dim;
+  font-family: 'IBM Plex Mono', monospace;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+input::placeholder {
+  opacity: 0.5;
 }

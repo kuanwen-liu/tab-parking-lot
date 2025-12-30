@@ -22,16 +22,16 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize Vite + React + TypeScript project with `npm create vite@latest`
-- [ ] T002 Install Tailwind CSS dependencies (tailwindcss, postcss, autoprefixer)
-- [ ] T003 [P] Install react-window for virtualization
-- [ ] T004 [P] Install uuid for ID generation
-- [ ] T005 [P] Install @types/react-window and @types/uuid
-- [ ] T006 Configure Tailwind CSS in tailwind.config.js with terminal theme colors
-- [ ] T007 Configure PostCSS in postcss.config.js
-- [ ] T008 Create src/index.css with Tailwind imports and custom terminal effects (scanlines, glow, cursor blink)
-- [ ] T009 [P] Create directory structure: src/components/, src/hooks/, src/context/, src/types/, src/utils/
-- [ ] T010 [P] Create public/ directory with index.html and favicon
+- [x] T001 Initialize Vite + React + TypeScript project with `npm create vite@latest`
+- [x] T002 Install Tailwind CSS dependencies (tailwindcss, postcss, autoprefixer)
+- [x] T003 [P] Install react-window for virtualization
+- [x] T004 [P] Install uuid for ID generation
+- [x] T005 [P] Install @types/react-window and @types/uuid
+- [x] T006 Configure Tailwind CSS in tailwind.config.js with terminal theme colors
+- [x] T007 Configure PostCSS in postcss.config.js
+- [x] T008 Create src/index.css with Tailwind imports and custom terminal effects (scanlines, glow, cursor blink)
+- [x] T009 [P] Create directory structure: src/components/, src/hooks/, src/context/, src/types/, src/utils/
+- [x] T010 [P] Create public/ directory with index.html and favicon
 
 ---
 
