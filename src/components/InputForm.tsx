@@ -1,7 +1,7 @@
 import { useState, useEffect, KeyboardEvent } from 'react';
 import { useTabContext } from '../context/TabContext';
 import { isValidUrl } from '../utils/urlUtils';
-import { PREDEFINED_CATEGORIES } from '../utils/constants';
+import { PREDEFINED_CATEGORIES, MAX_URL_LENGTH, MAX_TITLE_LENGTH, MAX_NOTES_LENGTH } from '../utils/constants';
 
 interface InputFormProps {
   urlInputRef: React.RefObject<HTMLInputElement>;
@@ -29,17 +29,27 @@ export function InputForm({ urlInputRef }: InputFormProps) {
       return;
     }
 
-    if (!isValidUrl(url.trim())) {
-      setError('Invalid URL format. Must include protocol (https://)');
+    // Truncate URL if too long
+    const truncatedUrl = url.trim().substring(0, MAX_URL_LENGTH);
+
+    if (!isValidUrl(truncatedUrl)) {
+      setError('Invalid URL format. Must include protocol (e.g., https://example.com)');
       return;
     }
 
+    // Warn if URL was truncated
+    if (url.trim().length > MAX_URL_LENGTH) {
+      if (!window.confirm(`URL is too long (max ${MAX_URL_LENGTH} characters) and will be truncated. Continue?`)) {
+        return;
+      }
+    }
+
     try {
-      // Create tab with optional metadata
+      // Create tab with optional metadata (with max length truncation)
       createTab({
-        url: url.trim(),
-        title: title.trim() || undefined,
-        notes: notes.trim() || undefined,
+        url: truncatedUrl,
+        title: title.trim().substring(0, MAX_TITLE_LENGTH) || undefined,
+        notes: notes.trim().substring(0, MAX_NOTES_LENGTH) || undefined,
         categories: categories
           .split(',')
           .map(cat => cat.trim())
@@ -101,9 +111,16 @@ export function InputForm({ urlInputRef }: InputFormProps) {
     <div className="border border-terminal-green/30 p-6 space-y-4">
       {/* URL Input - Primary */}
       <div className="space-y-2">
-        <label className="block text-sm text-terminal-green-bright">
-          <span className="text-glow">&gt;</span> ENTER URL TO PARK:
-        </label>
+        <div className="flex items-center justify-between">
+          <label className="block text-sm text-terminal-green-bright">
+            <span className="text-glow">&gt;</span> ENTER URL TO PARK:
+          </label>
+          {url.length > 0 && (
+            <span className={`text-xs ${url.length > MAX_URL_LENGTH ? 'text-red-400' : 'text-terminal-green-dim/60'}`}>
+              {url.length}/{MAX_URL_LENGTH}
+            </span>
+          )}
+        </div>
         <div className="flex gap-2">
           <input
             ref={urlInputRef}
@@ -132,9 +149,16 @@ export function InputForm({ urlInputRef }: InputFormProps) {
         <div className="space-y-3 pl-4 border-l-2 border-terminal-green/20">
           {/* Title */}
           <div className="space-y-1">
-            <label className="block text-xs text-terminal-green-dim">
-              Title (optional):
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="block text-xs text-terminal-green-dim">
+                Title (optional):
+              </label>
+              {title.length > 0 && (
+                <span className={`text-xs ${title.length > MAX_TITLE_LENGTH ? 'text-red-400' : 'text-terminal-green-dim/60'}`}>
+                  {title.length}/{MAX_TITLE_LENGTH}
+                </span>
+              )}
+            </div>
             <input
               type="text"
               value={title}
@@ -190,9 +214,16 @@ export function InputForm({ urlInputRef }: InputFormProps) {
 
           {/* Notes */}
           <div className="space-y-1">
-            <label className="block text-xs text-terminal-green-dim">
-              Notes (optional):
-            </label>
+            <div className="flex items-center justify-between">
+              <label className="block text-xs text-terminal-green-dim">
+                Notes (optional):
+              </label>
+              {notes.length > 0 && (
+                <span className={`text-xs ${notes.length > MAX_NOTES_LENGTH ? 'text-red-400' : 'text-terminal-green-dim/60'}`}>
+                  {notes.length}/{MAX_NOTES_LENGTH}
+                </span>
+              )}
+            </div>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}

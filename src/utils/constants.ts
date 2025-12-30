@@ -23,6 +23,7 @@ export const TYPICAL_STORAGE_QUOTA_KB = 5120;
 export const OPEN_ALL_WARNING_THRESHOLD = 20;
 
 // Maximum lengths for validation
+export const MAX_URL_LENGTH = 500;
 export const MAX_TITLE_LENGTH = 500;
 export const MAX_NOTES_LENGTH = 1000;
 export const MAX_CATEGORY_LENGTH = 50;

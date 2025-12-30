@@ -5,11 +5,14 @@ import { InputForm } from './InputForm'
 import { TabList } from './TabList'
 import { CategorySidebar } from './CategorySidebar'
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts'
+import { getStorageInfo } from '../utils/storageUtils'
 
 function AppContent() {
-  const { tabs, filteredTabs, allCategories, showArchived, setShowArchived } = useTabContext()
+  const { tabs, filteredTabs, allCategories, showArchived, setShowArchived, exportData } = useTabContext()
   const [bootComplete, setBootComplete] = useState(false)
   const [bootText, setBootText] = useState<string[]>([])
+  const [storageInfo, setStorageInfo] = useState(getStorageInfo())
+  const [showQuotaWarning, setShowQuotaWarning] = useState(false)
 
   // Refs for keyboard shortcuts
   const urlInputRef = useRef<HTMLInputElement>(null)
@@ -20,6 +23,15 @@ function AppContent() {
     urlInputRef,
     searchInputRef,
   })
+
+  // Update storage info when tabs change
+  useEffect(() => {
+    const info = getStorageInfo()
+    setStorageInfo(info)
+    if (info.isNearQuota && !showQuotaWarning) {
+      setShowQuotaWarning(true)
+    }
+  }, [tabs])
 
   useEffect(() => {
     // Terminal boot sequence
@@ -69,6 +81,37 @@ function AppContent() {
       <div className="boot-animation pb-16">
         {/* Header */}
         <Header searchInputRef={searchInputRef} />
+
+        {/* Storage Quota Warning */}
+        {showQuotaWarning && storageInfo.isNearQuota && (
+          <div className="border-b border-red-400/30 bg-red-900/20 px-6 py-3">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-red-400 text-glow">⚠ WARNING:</span>
+                <span className="text-sm text-red-400/90">
+                  Storage quota at {storageInfo.percentUsed}% ({storageInfo.usedKB}KB used).
+                  Consider archiving or deleting old tabs.
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={exportData}
+                  className="cli-button text-xs text-red-400 hover:bg-red-900/20 transition-colors"
+                  title="Export data as backup"
+                >
+                  [EXPORT BACKUP]
+                </button>
+                <button
+                  onClick={() => setShowQuotaWarning(false)}
+                  className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5 transition-colors"
+                  title="Dismiss warning"
+                >
+                  [DISMISS]
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Main Content with Sidebar Layout */}
         <div className="max-w-7xl mx-auto px-6 py-8 flex gap-6">

@@ -46,9 +46,36 @@ export function TabProvider({ children }: { children: ReactNode }) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showArchived, setShowArchived] = useState(false);
 
+  // Export data as JSON file
+  const exportData = () => {
+    const json = JSON.stringify(schema, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tab-parking-lot-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   // Auto-save to LocalStorage on schema change
   useEffect(() => {
-    saveToStorage(schema);
+    try {
+      saveToStorage(schema);
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('quota exceeded')) {
+        // Show user-friendly error with export option
+        const shouldExport = window.confirm(
+          `${error.message}\n\nWould you like to export your data as a backup now?`
+        );
+        if (shouldExport) {
+          exportData();
+        }
+      } else {
+        console.error('Failed to save to storage:', error);
+        alert('Failed to save changes. Your data may not be persisted.');
+      }
+    }
   }, [schema]);
 
   // Create new tab
@@ -197,18 +224,6 @@ export function TabProvider({ children }: { children: ReactNode }) {
         alert('Please allow pop-ups to open all tabs');
       }
     });
-  };
-
-  // Export data as JSON file
-  const exportData = () => {
-    const json = JSON.stringify(schema, null, 2);
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `tab-parking-lot-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   // Import data from JSON file

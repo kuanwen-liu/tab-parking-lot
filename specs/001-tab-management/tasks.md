@@ -221,19 +221,19 @@
 
 **Purpose**: Implement keyboard-first UX per constitution
 
-- [ ] T103 Create useKeyboardShortcuts hook in src/hooks/useKeyboardShortcuts.ts
-- [ ] T104 Implement global keyboard event listener in useKeyboardShortcuts
-- [ ] T105 [P] Add Cmd/Ctrl+Enter handler for save (already implemented in InputForm - verify works globally)
-- [ ] T106 [P] Add Escape key handler to clear search and focus
-- [ ] T107 [P] Add arrow up/down handlers for tab navigation
-- [ ] T108 [P] Add 'd' key handler for delete selected tab
-- [ ] T109 [P] Add 'o' key handler for open selected tab
-- [ ] T110 [P] Add 'a' key handler for archive selected tab
-- [ ] T111 [P] Add '/' key handler to focus search bar
-- [ ] T112 Add keyboard hint display to UI ([d]elete, [o]pen, [a]rchive, Cmd+Enter to save)
-- [ ] T113 Add active tab selection state management for keyboard navigation
-- [ ] T114 Integrate useKeyboardShortcuts into App component
-- [ ] T115 Test all keyboard shortcuts work in all application states
+- [x] T103 Create useKeyboardShortcuts hook in src/hooks/useKeyboardShortcuts.ts
+- [x] T104 Implement global keyboard event listener in useKeyboardShortcuts
+- [x] T105 [P] Add Cmd/Ctrl+Enter handler for save (already implemented in InputForm - verify works globally)
+- [x] T106 [P] Add Escape key handler to clear search and focus
+- [x] T107 [P] Add arrow up/down handlers for tab navigation
+- [x] T108 [P] Add 'd' key handler for delete selected tab
+- [x] T109 [P] Add 'o' key handler for open selected tab
+- [x] T110 [P] Add 'a' key handler for archive selected tab
+- [x] T111 [P] Add '/' key handler to focus search bar
+- [x] T112 Add keyboard hint display to UI ([d]elete, [o]pen, [a]rchive, Cmd+Enter to save)
+- [x] T113 Add active tab selection state management for keyboard navigation
+- [x] T114 Integrate useKeyboardShortcuts into App component
+- [x] T115 Test all keyboard shortcuts work in all application states
 
 ---
 
@@ -241,17 +241,17 @@
 
 **Purpose**: Handle edge cases and errors gracefully
 
-- [ ] T116 [P] Add URL format validation error message to InputForm
-- [ ] T117 [P] Add max length truncation for URLs (500 chars) in InputForm
-- [ ] T118 [P] Add max length truncation for titles (500 chars) in InputForm
-- [ ] T119 [P] Add max length truncation for notes (1000 chars) if notes field added
-- [ ] T120 Implement getStorageInfo function in src/utils/storageUtils.ts (calculate KB used, percent)
-- [ ] T121 Add LocalStorage quota warning at 80% in App component
-- [ ] T122 Show quota exceeded error message with export option when saveToStorage fails
-- [ ] T123 Add special character escaping in search filter
-- [ ] T124 Test duplicate URL saves (allow per spec assumptions)
-- [ ] T125 Test empty state message when all tabs deleted
-- [ ] T126 Test "Open All" with 50+ tabs handles browser limits gracefully
+- [x] T116 [P] Add URL format validation error message to InputForm
+- [x] T117 [P] Add max length truncation for URLs (500 chars) in InputForm
+- [x] T118 [P] Add max length truncation for titles (500 chars) in InputForm
+- [x] T119 [P] Add max length truncation for notes (1000 chars) if notes field added
+- [x] T120 Implement getStorageInfo function in src/utils/storageUtils.ts (calculate KB used, percent)
+- [x] T121 Add LocalStorage quota warning at 80% in App component
+- [x] T122 Show quota exceeded error message with export option when saveToStorage fails
+- [x] T123 Add special character escaping in search filter
+- [x] T124 Test duplicate URL saves (allow per spec assumptions)
+- [x] T125 Test empty state message when all tabs deleted
+- [x] T126 Test "Open All" with 50+ tabs handles browser limits gracefully
 
 ---
 
