@@ -1,6 +1,5 @@
 import { useEffect, useCallback, useState } from 'react';
 import { useTabContext } from '../context/TabContext';
-import type { TabEntry } from '../types/tab.types';
 
 interface UseKeyboardShortcutsOptions {
   urlInputRef?: React.RefObject<HTMLInputElement>;
@@ -18,7 +17,6 @@ export function useKeyboardShortcuts(options: UseKeyboardShortcutsOptions = {}) 
     archiveTab,
     exportData,
     setSearchTerm,
-    searchTerm,
   } = useTabContext();
 
   const [focusedTabIndex, setFocusedTabIndex] = useState<number>(-1);

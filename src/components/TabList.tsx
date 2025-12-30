@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react';
-import { List } from 'react-window';
+import { useState, useCallback, memo } from 'react';
+import type { CSSProperties } from 'react';
+import { List, RowComponentProps } from 'react-window';
 import type { TabEntry } from '../types/tab.types';
 import { TabItem } from './TabItem';
 import { EmptyState } from './EmptyState';
@@ -73,23 +74,39 @@ export function TabList({ tabs, focusedTabIndex = -1 }: TabListProps) {
     const ROW_HEIGHT = 120; // Approximate height per collapsed tab item
     const LIST_HEIGHT = Math.min(tabs.length * ROW_HEIGHT, 600); // Max 600px
 
+    // Define custom row props type
+    type CustomRowProps = {
+      tabs: TabEntry[];
+      selectedIds: Set<string>;
+      batchMode: boolean;
+      focusedTabIndex: number;
+    };
+
+    // Row component for virtualized list
+    const Row = ({ index, style, tabs, selectedIds, batchMode, focusedTabIndex }: RowComponentProps<CustomRowProps>) => (
+      <div style={style} className="px-2 py-2">
+        <TabItem
+          tab={tabs[index]}
+          isSelected={selectedIds.has(tabs[index].id)}
+          onSelect={handleSelect}
+          showCheckbox={batchMode}
+          isKeyboardFocused={index === focusedTabIndex}
+        />
+      </div>
+    );
+
     return (
       <div className="border border-terminal-green/20">
         <div className="px-4 py-2 border-b border-terminal-green/20 text-xs text-terminal-green-dim">
           <span className="text-glow">&gt;</span> VIRTUALIZED MODE ({tabs.length} tabs)
         </div>
-        <List
-          height={LIST_HEIGHT}
-          itemCount={tabs.length}
-          itemSize={ROW_HEIGHT}
-          width="100%"
-        >
-          {({ index, style }) => (
-            <div style={style} className="px-2 py-2">
-              <TabItem tab={tabs[index]} isKeyboardFocused={index === focusedTabIndex} />
-            </div>
-          )}
-        </List>
+        <List<CustomRowProps>
+          style={{ height: LIST_HEIGHT, width: '100%' }}
+          rowCount={tabs.length}
+          rowHeight={ROW_HEIGHT}
+          rowComponent={Row}
+          rowProps={{ tabs, selectedIds, batchMode, focusedTabIndex }}
+        />
       </div>
     );
   }

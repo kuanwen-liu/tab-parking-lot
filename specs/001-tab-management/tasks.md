@@ -259,17 +259,17 @@
 
 **Purpose**: Add backup mechanism and final polish
 
-- [ ] T127 [P] Implement exportData function in src/context/TabContext.tsx (download JSON)
-- [ ] T128 [P] Implement importData function in src/context/TabContext.tsx (upload JSON, validate schema)
-- [ ] T129 Add export button to App component
-- [ ] T130 Add import button with file input to App component
-- [ ] T131 Add storage usage display to App component (KB used, percentage)
-- [ ] T132 [P] Add page title to public/index.html ("Tab Parking Lot")
-- [ ] T133 [P] Add favicon to public/favicon.ico
-- [ ] T134 Final UI polish: alignment, spacing, consistent styling across all components
-- [ ] T135 Run final performance review with React DevTools Profiler
-- [ ] T136 Test all constitution requirements are met (checklist review)
-- [ ] T137 Run quickstart.md validation checklist
+- [x] T127 [P] Implement exportData function in src/context/TabContext.tsx (download JSON)
+- [x] T128 [P] Implement importData function in src/context/TabContext.tsx (upload JSON, validate schema)
+- [x] T129 Add export button to App component
+- [x] T130 Add import button with file input to App component
+- [x] T131 Add storage usage display to App component (KB used, percentage)
+- [x] T132 [P] Add page title to public/index.html ("Tab Parking Lot")
+- [x] T133 [P] Add favicon to public/favicon.ico
+- [x] T134 Final UI polish: alignment, spacing, consistent styling across all components
+- [x] T135 Run final performance review with React DevTools Profiler
+- [x] T136 Test all constitution requirements are met (checklist review)
+- [x] T137 Run quickstart.md validation checklist
 
 ---
 

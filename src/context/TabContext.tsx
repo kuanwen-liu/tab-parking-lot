@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import type { TabEntry, CreateTabInput, UpdateTabInput, StorageSchema, CategoryWithCount } from '../types/tab.types';
+import type { TabEntry, CreateTabInput, StorageSchema, CategoryWithCount } from '../types/tab.types';
 import { loadFromStorage, saveToStorage } from '../utils/storageUtils';
 import { isValidUrl, extractDomain } from '../utils/urlUtils';
 import { MAX_TITLE_LENGTH, MAX_NOTES_LENGTH } from '../utils/constants';

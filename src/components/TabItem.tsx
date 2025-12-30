@@ -12,7 +12,7 @@ interface TabItemProps {
 }
 
 const TabItem = memo(function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false, isKeyboardFocused = false }: TabItemProps) {
-  const { updateTab, deleteTab, archiveTab, restoreTab, allCategories } = useTabContext();
+  const { updateTab, deleteTab, archiveTab, restoreTab } = useTabContext();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEditingCategories, setIsEditingCategories] = useState(false);
   const [editedCategories, setEditedCategories] = useState('');
