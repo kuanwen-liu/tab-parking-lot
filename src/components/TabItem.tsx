@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import type { TabEntry } from '../types/tab.types';
 import { useTabContext } from '../context/TabContext';
 import { extractDomain } from '../utils/urlUtils';
@@ -10,41 +10,41 @@ interface TabItemProps {
   showCheckbox?: boolean;
 }
 
-export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false }: TabItemProps) {
+const TabItem = memo(function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false }: TabItemProps) {
   const { updateTab, deleteTab, archiveTab, restoreTab, allCategories } = useTabContext();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEditingCategories, setIsEditingCategories] = useState(false);
   const [editedCategories, setEditedCategories] = useState('');
 
-  const handleOpen = () => {
+  const handleOpen = useCallback(() => {
     try {
       window.open(tab.url, '_blank');
     } catch (error) {
       console.error('Failed to open tab:', error);
       alert('Failed to open URL. Please check your browser settings.');
     }
-  };
+  }, [tab.url]);
 
-  const handleArchive = () => {
+  const handleArchive = useCallback(() => {
     archiveTab(tab.id);
-  };
+  }, [archiveTab, tab.id]);
 
-  const handleRestore = () => {
+  const handleRestore = useCallback(() => {
     restoreTab(tab.id);
-  };
+  }, [restoreTab, tab.id]);
 
-  const handleDelete = () => {
+  const handleDelete = useCallback(() => {
     if (window.confirm(`Delete tab: ${tab.title}?`)) {
       deleteTab(tab.id);
     }
-  };
+  }, [deleteTab, tab.id, tab.title]);
 
-  const handleStartEditCategories = () => {
+  const handleStartEditCategories = useCallback(() => {
     setEditedCategories(tab.categories.join(', '));
     setIsEditingCategories(true);
-  };
+  }, [tab.categories]);
 
-  const handleSaveCategories = () => {
+  const handleSaveCategories = useCallback(() => {
     const newCategories = editedCategories
       .split(',')
       .map(cat => cat.trim())
@@ -52,12 +52,12 @@ export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = fals
 
     updateTab(tab.id, { categories: newCategories });
     setIsEditingCategories(false);
-  };
+  }, [editedCategories, updateTab, tab.id]);
 
-  const handleCancelEditCategories = () => {
+  const handleCancelEditCategories = useCallback(() => {
     setIsEditingCategories(false);
     setEditedCategories('');
-  };
+  }, []);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -233,4 +233,6 @@ export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = fals
       )}
     </div>
   );
-}
+});
+
+export { TabItem };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { List } from 'react-window';
 import type { TabEntry } from '../types/tab.types';
 import { TabItem } from './TabItem';
@@ -20,7 +20,7 @@ export function TabList({ tabs }: TabListProps) {
     return <EmptyState />;
   }
 
-  const handleSelect = (id: string, selected: boolean) => {
+  const handleSelect = useCallback((id: string, selected: boolean) => {
     setSelectedIds(prev => {
       const newSet = new Set(prev);
       if (selected) {
@@ -30,17 +30,17 @@ export function TabList({ tabs }: TabListProps) {
       }
       return newSet;
     });
-  };
+  }, []);
 
-  const handleSelectAll = () => {
+  const handleSelectAll = useCallback(() => {
     if (selectedIds.size === tabs.length) {
       setSelectedIds(new Set());
     } else {
       setSelectedIds(new Set(tabs.map(t => t.id)));
     }
-  };
+  }, [selectedIds.size, tabs]);
 
-  const handleBatchDelete = () => {
+  const handleBatchDelete = useCallback(() => {
     if (selectedIds.size === 0) return;
 
     const confirmed = window.confirm(
@@ -52,20 +52,20 @@ export function TabList({ tabs }: TabListProps) {
       setSelectedIds(new Set());
       setBatchMode(false);
     }
-  };
+  }, [selectedIds, batchDeleteTabs]);
 
-  const handleBatchArchive = () => {
+  const handleBatchArchive = useCallback(() => {
     if (selectedIds.size === 0) return;
 
     batchArchiveTabs(Array.from(selectedIds));
     setSelectedIds(new Set());
     setBatchMode(false);
-  };
+  }, [selectedIds, batchArchiveTabs]);
 
-  const handleCancelBatch = () => {
+  const handleCancelBatch = useCallback(() => {
     setBatchMode(false);
     setSelectedIds(new Set());
-  };
+  }, []);
 
   // Use virtualization for large lists (100+ tabs)
   if (tabs.length >= VIRTUALIZATION_THRESHOLD) {
