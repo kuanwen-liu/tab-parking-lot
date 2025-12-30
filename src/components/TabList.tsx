@@ -11,7 +11,7 @@ interface TabListProps {
 }
 
 export function TabList({ tabs }: TabListProps) {
-  const { batchDeleteTabs, batchArchiveTabs } = useTabContext();
+  const { batchDeleteTabs, batchArchiveTabs, openAllTabs } = useTabContext();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [batchMode, setBatchMode] = useState(false);
 
@@ -101,12 +101,21 @@ export function TabList({ tabs }: TabListProps) {
         <div className="border border-terminal-green/20 p-3 flex items-center justify-between">
           <div className="flex gap-3 items-center">
             {!batchMode ? (
-              <button
-                onClick={() => setBatchMode(true)}
-                className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
-              >
-                [BATCH SELECT]
-              </button>
+              <>
+                <button
+                  onClick={() => setBatchMode(true)}
+                  className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+                >
+                  [BATCH SELECT]
+                </button>
+                <button
+                  onClick={() => openAllTabs(tabs)}
+                  className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+                  title={`Open all ${tabs.length} tabs in new browser tabs`}
+                >
+                  [OPEN ALL {tabs.length}]
+                </button>
+              </>
             ) : (
               <>
                 <button

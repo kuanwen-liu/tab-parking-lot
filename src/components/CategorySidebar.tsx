@@ -1,7 +1,7 @@
 import { useTabContext } from '../context/TabContext';
 
 export function CategorySidebar() {
-  const { allCategories, selectedCategories, setSelectedCategories } = useTabContext();
+  const { allCategories, selectedCategories, setSelectedCategories, tabs, showArchived, openAllTabs } = useTabContext();
 
   const handleCategoryClick = (categoryName: string) => {
     if (selectedCategories.includes(categoryName)) {
@@ -15,6 +15,23 @@ export function CategorySidebar() {
 
   const handleClearFilters = () => {
     setSelectedCategories([]);
+  };
+
+  const handleOpenAllInCategory = (categoryName: string, event: React.MouseEvent) => {
+    event.stopPropagation(); // Prevent category selection toggle
+
+    // Get all tabs in this category that match the current view (active/archived)
+    const categoryTabs = tabs.filter(tab =>
+      tab.categories.includes(categoryName) &&
+      (showArchived ? tab.isArchived : !tab.isArchived)
+    );
+
+    if (categoryTabs.length === 0) {
+      alert('No tabs in this category to open.');
+      return;
+    }
+
+    openAllTabs(categoryTabs);
   };
 
   if (allCategories.length === 0) {
@@ -69,26 +86,48 @@ export function CategorySidebar() {
           {allCategories.map((category) => {
             const isSelected = selectedCategories.includes(category.name);
             return (
-              <button
+              <div
                 key={category.name}
-                onClick={() => handleCategoryClick(category.name)}
                 className={`
-                  w-full text-left px-3 py-2 border transition-colors
+                  border transition-colors
                   ${isSelected
-                    ? 'border-terminal-green bg-terminal-green/10 text-terminal-green-bright'
-                    : 'border-terminal-green/30 text-terminal-green-dim hover:border-terminal-green/50 hover:bg-terminal-green/5'
+                    ? 'border-terminal-green bg-terminal-green/10'
+                    : 'border-terminal-green/30'
                   }
                 `}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono">
-                    {isSelected && '> '}#{category.name}
-                  </span>
-                  <span className={`text-xs tabular-nums ${isSelected ? 'text-terminal-green' : 'text-terminal-green-dim/60'}`}>
-                    {category.count}
-                  </span>
+                {/* Category Filter Button */}
+                <button
+                  onClick={() => handleCategoryClick(category.name)}
+                  className={`
+                    w-full text-left px-3 py-2 transition-colors
+                    ${isSelected
+                      ? 'text-terminal-green-bright'
+                      : 'text-terminal-green-dim hover:bg-terminal-green/5'
+                    }
+                  `}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono">
+                      {isSelected && '> '}#{category.name}
+                    </span>
+                    <span className={`text-xs tabular-nums ${isSelected ? 'text-terminal-green' : 'text-terminal-green-dim/60'}`}>
+                      {category.count}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Open All Button */}
+                <div className="border-t border-terminal-green/20 px-3 py-1.5">
+                  <button
+                    onClick={(e) => handleOpenAllInCategory(category.name, e)}
+                    className="text-xs text-terminal-green-dim hover:text-terminal-green transition-colors"
+                    title={`Open all ${category.count} tabs in ${category.name}`}
+                  >
+                    [OPEN ALL {category.count}]
+                  </button>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
