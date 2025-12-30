@@ -1,50 +1,156 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version: 0.0.0 → 1.0.0
+- Modified principles: N/A (initial constitution)
+- Added sections: All (initial creation)
+  - I. React with Vite & Tailwind CSS
+  - II. Performance & Efficiency
+  - III. LocalStorage Persistence
+  - IV. Keyboard-First UX
+  - V. Retro Terminal Design
+  - Design Standards
+  - Development Workflow
+- Removed sections: N/A
+- Templates requiring updates:
+  ✅ plan-template.md (reviewed - constitution check placeholder will be filled by /speckit.plan)
+  ✅ spec-template.md (reviewed - no updates needed, user scenarios remain technology-agnostic)
+  ✅ tasks-template.md (reviewed - compatible with frontend optimization principles)
+- Follow-up TODOs: None
+-->
+
+# Tab Parking Lot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. React with Vite & Tailwind CSS
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Framework Stack**:
+- MUST use React as the UI framework
+- MUST use Vite as the build tool and development server
+- MUST use Tailwind CSS for all styling (no custom CSS files unless absolutely necessary for specialized effects)
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: This stack provides optimal developer experience with hot module replacement, modern build performance, and utility-first styling that prevents CSS bloat.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Performance & Efficiency
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**Rendering Optimization**:
+- Components MUST be optimized to prevent unnecessary re-renders as the tab list grows
+- MUST use React.memo, useMemo, or useCallback where appropriate for list operations
+- MUST implement virtualization if the tab list exceeds 100 items
+- State updates MUST be batched when multiple items change
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Performance Targets**:
+- Tab addition/removal MUST complete in <50ms
+- UI interactions MUST feel instant (<16ms response time)
+- Initial load MUST complete in <1 second
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Rationale**: The app handles a potentially long list of tabs. Poor performance would negate the productivity benefits of tab parking.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. LocalStorage Persistence
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Data Storage**:
+- ALL tab data MUST be stored in browser LocalStorage
+- Data MUST persist across browser sessions
+- Storage operations MUST handle quota exceeded errors gracefully
+- MUST implement data migration strategy for future schema changes
+
+**Data Format**:
+- Use JSON serialization for tab objects
+- Include version field for future compatibility
+- Implement backup/export mechanism to prevent data loss
+
+**Rationale**: LocalStorage provides zero-config persistence without requiring a backend. The app must be entirely client-side for maximum simplicity and privacy.
+
+### IV. Keyboard-First UX
+
+**Keyboard Shortcuts** (NON-NEGOTIABLE):
+- MUST implement Command+Enter (Mac) / Ctrl+Enter (Windows/Linux) to save a tab
+- MUST support arrow keys for navigation
+- MUST support keyboard-only operation for all core features (add, remove, open, search)
+- MUST display keyboard hints in the UI
+
+**Quick Actions**:
+- One-key shortcuts for frequent operations (e.g., 'd' to delete, 'o' to open)
+- Escape key MUST cancel current operation and clear focus
+- Tab key MUST follow logical focus order
+
+**Rationale**: Power users need to park tabs quickly without reaching for the mouse. Keyboard efficiency is the primary competitive advantage.
+
+### V. Retro Terminal Design
+
+**Visual Aesthetic** (MUST use frontend-design skill):
+- Retro Terminal / CLI aesthetic is MANDATORY
+- Background MUST be dark (terminal-style)
+- Text MUST have green glow effect using CSS text-shadow (e.g., `0 0 5px #0f0, 0 0 10px #0f0`)
+- MUST include subtle CRT scanline overlay effect
+- Monospace font MUST be used throughout
+- Header MUST include a blinking cursor (_) animation
+
+**UI Components**:
+- Inputs styled as terminal prompts (e.g., `> Add tab: _`)
+- Buttons styled as CLI commands (e.g., `[OPEN]`, `[DELETE]`)
+- List items styled as terminal output lines
+- Hover states MUST use brightness/glow changes, not color shifts
+
+**Rationale**: The retro terminal aesthetic differentiates this app and creates a cohesive experience for developer users. The frontend-design skill ensures production-grade visual polish.
+
+## Design Standards
+
+**Technology Constraints**:
+- NO backend servers or APIs
+- NO external dependencies beyond React, Vite, Tailwind, and minimal utility libraries
+- NO CSS frameworks other than Tailwind
+- NO component libraries that conflict with the terminal aesthetic
+
+**Browser Support**:
+- MUST support modern evergreen browsers (Chrome, Firefox, Safari, Edge)
+- LocalStorage MUST be available (graceful degradation message if not)
+
+**Code Organization**:
+- Components MUST be in `src/components/`
+- Hooks MUST be in `src/hooks/`
+- Utilities MUST be in `src/utils/`
+- Types MUST be in `src/types/`
+
+## Development Workflow
+
+**Styling Discipline**:
+- ALL styling MUST use Tailwind utility classes
+- Custom CSS allowed ONLY for:
+  - CRT scanline overlay effect
+  - Text glow animations
+  - Cursor blink animation
+- Component styles MUST NOT leak globally
+
+**Performance Checklist** (before completion):
+- Run React DevTools Profiler on list with 50+ items
+- Verify no unnecessary re-renders when adding/removing tabs
+- Test LocalStorage quota handling
+- Verify keyboard shortcuts work in all states
+
+**Testing Requirements**:
+- Manual testing MUST verify all keyboard shortcuts
+- Manual testing MUST verify LocalStorage persistence (close/reopen browser)
+- Manual testing MUST verify UI responsiveness with large datasets
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitution Authority**:
+- This constitution supersedes all other development practices
+- All code reviews and pull requests MUST verify compliance with these principles
+- Deviations from core principles require explicit justification and approval
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+- Amendments require documentation of rationale
+- Version increments follow semantic versioning:
+  - MAJOR: Backward-incompatible principle changes (e.g., removing LocalStorage requirement)
+  - MINOR: New principles added (e.g., adding accessibility requirements)
+  - PATCH: Clarifications or wording improvements
+- Amendments MUST include migration plan if affecting existing code
+
+**Complexity Justification**:
+- Any complexity beyond these principles MUST be justified in plan.md
+- YAGNI (You Aren't Gonna Need It) principle applies to all features
+- Start with the simplest implementation that meets the principles
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30
