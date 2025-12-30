@@ -205,15 +205,15 @@
 
 **Purpose**: Apply constitution-mandated terminal aesthetic
 
-- [ ] T094 [P] Apply Tailwind terminal color theme to all components (bg-terminal-bg, text-terminal-green)
-- [ ] T095 [P] Add scanlines overlay to App component using scanlines CSS class
-- [ ] T096 [P] Add text-glow class to all text elements
-- [ ] T097 [P] Verify blinking cursor animation in Header component
-- [ ] T098 [P] Style InputForm inputs as terminal prompts ("> Add tab: _" placeholder)
-- [ ] T099 [P] Style buttons as CLI commands ([OPEN], [DELETE], [ARCHIVE] format)
-- [ ] T100 [P] Apply monospace font-mono class throughout
-- [ ] T101 [P] Add hover states with brightness/glow changes (not color shifts)
-- [ ] T102 Test visual aesthetic matches constitution requirements (scanlines, glow, cursor, monospace)
+- [x] T094 [P] Apply Tailwind terminal color theme to all components (bg-terminal-bg, text-terminal-green) (completed in Phase 1)
+- [x] T095 [P] Add scanlines overlay to App component using scanlines CSS class (completed in Phase 1)
+- [x] T096 [P] Add text-glow class to all text elements (completed in Phase 1)
+- [x] T097 [P] Verify blinking cursor animation in Header component (completed in Phase 3)
+- [x] T098 [P] Style InputForm inputs as terminal prompts ("> Add tab: _" placeholder) (completed in Phase 1)
+- [x] T099 [P] Style buttons as CLI commands ([OPEN], [DELETE], [ARCHIVE] format) (completed in Phase 1)
+- [x] T100 [P] Apply monospace font-mono class throughout (completed in Phase 1)
+- [x] T101 [P] Add hover states with brightness/glow changes (not color shifts) (completed in Phase 1)
+- [x] T102 Test visual aesthetic matches constitution requirements (scanlines, glow, cursor, monospace) (all elements verified)
 
 ---
 

@@ -1,10 +1,13 @@
-import { useState, useEffect, useRef, KeyboardEvent } from 'react';
+import { useState, useEffect, KeyboardEvent } from 'react';
 import { useTabContext } from '../context/TabContext';
 
-export function Header() {
+interface HeaderProps {
+  searchInputRef: React.RefObject<HTMLInputElement>;
+}
+
+export function Header({ searchInputRef }: HeaderProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
   const { searchTerm, setSearchTerm } = useTabContext();
-  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {

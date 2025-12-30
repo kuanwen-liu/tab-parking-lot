@@ -1,9 +1,13 @@
-import { useState, useRef, useEffect, KeyboardEvent } from 'react';
+import { useState, useEffect, KeyboardEvent } from 'react';
 import { useTabContext } from '../context/TabContext';
 import { isValidUrl } from '../utils/urlUtils';
 import { PREDEFINED_CATEGORIES } from '../utils/constants';
 
-export function InputForm() {
+interface InputFormProps {
+  urlInputRef: React.RefObject<HTMLInputElement>;
+}
+
+export function InputForm({ urlInputRef }: InputFormProps) {
   const { createTab, allCategories } = useTabContext();
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
@@ -12,12 +16,11 @@ export function InputForm() {
   const [error, setError] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showCategorySuggestions, setShowCategorySuggestions] = useState(false);
-  const urlInputRef = useRef<HTMLInputElement>(null);
 
   // Focus URL input on mount
   useEffect(() => {
     urlInputRef.current?.focus();
-  }, []);
+  }, [urlInputRef]);
 
   const handleSubmit = () => {
     // Validate URL

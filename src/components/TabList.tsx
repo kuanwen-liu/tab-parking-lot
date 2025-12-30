@@ -8,9 +8,10 @@ import { useTabContext } from '../context/TabContext';
 
 interface TabListProps {
   tabs: TabEntry[];
+  focusedTabIndex?: number;
 }
 
-export function TabList({ tabs }: TabListProps) {
+export function TabList({ tabs, focusedTabIndex = -1 }: TabListProps) {
   const { batchDeleteTabs, batchArchiveTabs, openAllTabs } = useTabContext();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [batchMode, setBatchMode] = useState(false);
@@ -85,7 +86,7 @@ export function TabList({ tabs }: TabListProps) {
         >
           {({ index, style }) => (
             <div style={style} className="px-2 py-2">
-              <TabItem tab={tabs[index]} />
+              <TabItem tab={tabs[index]} isKeyboardFocused={index === focusedTabIndex} />
             </div>
           )}
         </List>
@@ -156,13 +157,14 @@ export function TabList({ tabs }: TabListProps) {
       )}
 
       {/* Tab Items */}
-      {tabs.map((tab) => (
+      {tabs.map((tab, index) => (
         <TabItem
           key={tab.id}
           tab={tab}
           isSelected={selectedIds.has(tab.id)}
           onSelect={handleSelect}
           showCheckbox={batchMode}
+          isKeyboardFocused={index === focusedTabIndex}
         />
       ))}
     </div>

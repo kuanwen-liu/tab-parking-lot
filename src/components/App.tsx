@@ -1,14 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { TabProvider, useTabContext } from '../context/TabContext'
 import { Header } from './Header'
 import { InputForm } from './InputForm'
 import { TabList } from './TabList'
 import { CategorySidebar } from './CategorySidebar'
+import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts'
 
 function AppContent() {
   const { tabs, filteredTabs, allCategories, showArchived, setShowArchived } = useTabContext()
   const [bootComplete, setBootComplete] = useState(false)
   const [bootText, setBootText] = useState<string[]>([])
+
+  // Refs for keyboard shortcuts
+  const urlInputRef = useRef<HTMLInputElement>(null)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
+  // Set up keyboard shortcuts
+  const { focusedTabIndex, focusedTab } = useKeyboardShortcuts({
+    urlInputRef,
+    searchInputRef,
+  })
 
   useEffect(() => {
     // Terminal boot sequence
@@ -57,7 +68,7 @@ function AppContent() {
     <div className="min-h-screen bg-terminal-bg text-terminal-green font-mono relative scanlines crt-screen crt-noise scan-line">
       <div className="boot-animation pb-16">
         {/* Header */}
-        <Header />
+        <Header searchInputRef={searchInputRef} />
 
         {/* Main Content with Sidebar Layout */}
         <div className="max-w-7xl mx-auto px-6 py-8 flex gap-6">
@@ -65,7 +76,7 @@ function AppContent() {
           <main className="flex-1 min-w-0">
             <div className="space-y-6">
               {/* Input Form */}
-              <InputForm />
+              <InputForm urlInputRef={urlInputRef} />
 
               {/* View Toggle and Tab List */}
               <div className="space-y-3">
@@ -87,7 +98,7 @@ function AppContent() {
                     </div>
                   )}
                 </div>
-                <TabList tabs={filteredTabs} />
+                <TabList tabs={filteredTabs} focusedTabIndex={focusedTabIndex} />
               </div>
             </div>
           </main>
@@ -103,6 +114,10 @@ function AppContent() {
               <span>[Cmd+Enter] Save</span>
               <span>[Esc] Clear</span>
               <span>[/] Search</span>
+              <span>[↑↓] Navigate</span>
+              <span>[d/o/a] Delete/Open/Archive</span>
+              <span>[n] New Tab</span>
+              <span>[e] Export</span>
             </div>
             <div className="tabular-nums">
               TABS: {tabs.length} | ACTIVE: {tabs.filter(t => !t.isArchived).length} | ARCHIVED: {tabs.filter(t => t.isArchived).length} | CATEGORIES: {allCategories.length}

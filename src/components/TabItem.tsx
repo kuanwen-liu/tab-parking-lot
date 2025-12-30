@@ -8,9 +8,10 @@ interface TabItemProps {
   isSelected?: boolean;
   onSelect?: (id: string, selected: boolean) => void;
   showCheckbox?: boolean;
+  isKeyboardFocused?: boolean;
 }
 
-const TabItem = memo(function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false }: TabItemProps) {
+const TabItem = memo(function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false, isKeyboardFocused = false }: TabItemProps) {
   const { updateTab, deleteTab, archiveTab, restoreTab, allCategories } = useTabContext();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEditingCategories, setIsEditingCategories] = useState(false);
@@ -75,7 +76,18 @@ const TabItem = memo(function TabItem({ tab, isSelected = false, onSelect, showC
   };
 
   return (
-    <div className="border border-terminal-green/20 p-4 hover:border-terminal-green/40 transition-colors group">
+    <div className={`border p-4 transition-colors group ${
+      isKeyboardFocused
+        ? 'border-terminal-green bg-terminal-green/5 shadow-[0_0_10px_rgba(0,255,0,0.3)]'
+        : 'border-terminal-green/20 hover:border-terminal-green/40'
+    }`}>
+      {/* Keyboard Focus Indicator */}
+      {isKeyboardFocused && (
+        <div className="text-xs text-terminal-green-bright mb-2 flex items-center gap-2">
+          <span className="text-glow">&gt;</span>
+          <span>FOCUSED (press d/o/a)</span>
+        </div>
+      )}
       {/* Header Row */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0 flex items-start gap-3">
