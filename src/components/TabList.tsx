@@ -1,18 +1,71 @@
+import { useState } from 'react';
 import { List } from 'react-window';
 import type { TabEntry } from '../types/tab.types';
 import { TabItem } from './TabItem';
 import { EmptyState } from './EmptyState';
 import { VIRTUALIZATION_THRESHOLD } from '../utils/constants';
+import { useTabContext } from '../context/TabContext';
 
 interface TabListProps {
   tabs: TabEntry[];
 }
 
 export function TabList({ tabs }: TabListProps) {
+  const { batchDeleteTabs, batchArchiveTabs } = useTabContext();
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [batchMode, setBatchMode] = useState(false);
+
   // Show empty state if no tabs
   if (tabs.length === 0) {
     return <EmptyState />;
   }
+
+  const handleSelect = (id: string, selected: boolean) => {
+    setSelectedIds(prev => {
+      const newSet = new Set(prev);
+      if (selected) {
+        newSet.add(id);
+      } else {
+        newSet.delete(id);
+      }
+      return newSet;
+    });
+  };
+
+  const handleSelectAll = () => {
+    if (selectedIds.size === tabs.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(tabs.map(t => t.id)));
+    }
+  };
+
+  const handleBatchDelete = () => {
+    if (selectedIds.size === 0) return;
+
+    const confirmed = window.confirm(
+      `Delete ${selectedIds.size} selected tab${selectedIds.size === 1 ? '' : 's'}? This action cannot be undone.`
+    );
+
+    if (confirmed) {
+      batchDeleteTabs(Array.from(selectedIds));
+      setSelectedIds(new Set());
+      setBatchMode(false);
+    }
+  };
+
+  const handleBatchArchive = () => {
+    if (selectedIds.size === 0) return;
+
+    batchArchiveTabs(Array.from(selectedIds));
+    setSelectedIds(new Set());
+    setBatchMode(false);
+  };
+
+  const handleCancelBatch = () => {
+    setBatchMode(false);
+    setSelectedIds(new Set());
+  };
 
   // Use virtualization for large lists (100+ tabs)
   if (tabs.length >= VIRTUALIZATION_THRESHOLD) {
@@ -43,8 +96,65 @@ export function TabList({ tabs }: TabListProps) {
   // Regular rendering for smaller lists
   return (
     <div className="space-y-3">
+      {/* Batch Mode Controls */}
+      {tabs.length > 0 && (
+        <div className="border border-terminal-green/20 p-3 flex items-center justify-between">
+          <div className="flex gap-3 items-center">
+            {!batchMode ? (
+              <button
+                onClick={() => setBatchMode(true)}
+                className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+              >
+                [BATCH SELECT]
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={handleSelectAll}
+                  className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+                >
+                  [{selectedIds.size === tabs.length ? 'DESELECT ALL' : 'SELECT ALL'}]
+                </button>
+                <button
+                  onClick={handleBatchArchive}
+                  disabled={selectedIds.size === 0}
+                  className="cli-button text-xs hover:bg-terminal-green/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                >
+                  [ARCHIVE SELECTED ({selectedIds.size})]
+                </button>
+                <button
+                  onClick={handleBatchDelete}
+                  disabled={selectedIds.size === 0}
+                  className="cli-button text-xs text-red-400/70 hover:text-red-400 hover:bg-red-900/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                >
+                  [DELETE SELECTED ({selectedIds.size})]
+                </button>
+                <button
+                  onClick={handleCancelBatch}
+                  className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5 transition-colors"
+                >
+                  [CANCEL]
+                </button>
+              </>
+            )}
+          </div>
+          {batchMode && (
+            <div className="text-xs text-terminal-green-dim">
+              {selectedIds.size} of {tabs.length} selected
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Tab Items */}
       {tabs.map((tab) => (
-        <TabItem key={tab.id} tab={tab} />
+        <TabItem
+          key={tab.id}
+          tab={tab}
+          isSelected={selectedIds.has(tab.id)}
+          onSelect={handleSelect}
+          showCheckbox={batchMode}
+        />
       ))}
     </div>
   );

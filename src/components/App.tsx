@@ -5,7 +5,7 @@ import { InputForm } from './InputForm'
 import { TabList } from './TabList'
 
 function AppContent() {
-  const { tabs, filteredTabs, allCategories } = useTabContext()
+  const { tabs, filteredTabs, allCategories, showArchived, setShowArchived } = useTabContext()
   const [bootComplete, setBootComplete] = useState(false)
   const [bootText, setBootText] = useState<string[]>([])
 
@@ -64,12 +64,20 @@ function AppContent() {
             {/* Input Form */}
             <InputForm />
 
-            {/* Tab List */}
+            {/* View Toggle and Tab List */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm text-terminal-green-bright">
-                  <span className="text-glow">&gt;</span> PARKED TABS ({filteredTabs.length})
-                </h2>
+                <div className="flex items-center gap-4">
+                  <h2 className="text-sm text-terminal-green-bright">
+                    <span className="text-glow">&gt;</span> {showArchived ? 'ARCHIVED TABS' : 'PARKED TABS'} ({filteredTabs.length})
+                  </h2>
+                  <button
+                    onClick={() => setShowArchived(!showArchived)}
+                    className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+                  >
+                    [{showArchived ? 'VIEW ACTIVE' : 'VIEW ARCHIVE'}]
+                  </button>
+                </div>
                 {tabs.length > 0 && (
                   <div className="text-xs text-terminal-green-dim/60">
                     {tabs.filter(t => !t.isArchived).length} active | {tabs.filter(t => t.isArchived).length} archived

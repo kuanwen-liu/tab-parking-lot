@@ -5,10 +5,13 @@ import { extractDomain } from '../utils/urlUtils';
 
 interface TabItemProps {
   tab: TabEntry;
+  isSelected?: boolean;
+  onSelect?: (id: string, selected: boolean) => void;
+  showCheckbox?: boolean;
 }
 
-export function TabItem({ tab }: TabItemProps) {
-  const { updateTab, deleteTab, archiveTab } = useTabContext();
+export function TabItem({ tab, isSelected = false, onSelect, showCheckbox = false }: TabItemProps) {
+  const { updateTab, deleteTab, archiveTab, restoreTab } = useTabContext();
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleOpen = () => {
@@ -22,6 +25,10 @@ export function TabItem({ tab }: TabItemProps) {
 
   const handleArchive = () => {
     archiveTab(tab.id);
+  };
+
+  const handleRestore = () => {
+    restoreTab(tab.id);
   };
 
   const handleDelete = () => {
@@ -49,20 +56,32 @@ export function TabItem({ tab }: TabItemProps) {
     <div className="border border-terminal-green/20 p-4 hover:border-terminal-green/40 transition-colors group">
       {/* Header Row */}
       <div className="flex items-start justify-between gap-4">
-        <div className="flex-1 min-w-0">
-          {/* Title */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="text-terminal-green-dim hover:text-terminal-green text-xs"
-              title={isExpanded ? 'Collapse' : 'Expand'}
-            >
-              [{isExpanded ? '-' : '+'}]
-            </button>
-            <h3 className="text-terminal-green text-glow font-semibold truncate">
-              {tab.title}
-            </h3>
-          </div>
+        <div className="flex-1 min-w-0 flex items-start gap-3">
+          {/* Checkbox for batch selection */}
+          {showCheckbox && onSelect && (
+            <input
+              type="checkbox"
+              checked={isSelected}
+              onChange={(e) => onSelect(tab.id, e.target.checked)}
+              className="mt-1 w-4 h-4 bg-terminal-bg border border-terminal-green/40 checked:bg-terminal-green/20 cursor-pointer"
+              title="Select for batch action"
+            />
+          )}
+
+          <div className="flex-1 min-w-0">
+            {/* Title */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="text-terminal-green-dim hover:text-terminal-green text-xs"
+                title={isExpanded ? 'Collapse' : 'Expand'}
+              >
+                [{isExpanded ? '-' : '+'}]
+              </button>
+              <h3 className="text-terminal-green text-glow font-semibold truncate">
+                {tab.title}
+              </h3>
+            </div>
 
           {/* URL and Domain */}
           <div className="mt-1 ml-7 text-xs text-terminal-green-dim/70 truncate">
@@ -82,6 +101,7 @@ export function TabItem({ tab }: TabItemProps) {
               ))}
             </div>
           )}
+          </div>
         </div>
 
         {/* Action Buttons */}
@@ -93,13 +113,23 @@ export function TabItem({ tab }: TabItemProps) {
           >
             [OPEN]
           </button>
-          <button
-            onClick={handleArchive}
-            className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5 transition-colors"
-            title="Archive tab"
-          >
-            [ARCHIVE]
-          </button>
+          {tab.isArchived ? (
+            <button
+              onClick={handleRestore}
+              className="cli-button text-xs text-terminal-green-bright hover:text-terminal-green hover:bg-terminal-green/10 transition-colors"
+              title="Restore to active tabs"
+            >
+              [RESTORE]
+            </button>
+          ) : (
+            <button
+              onClick={handleArchive}
+              className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5 transition-colors"
+              title="Archive tab"
+            >
+              [ARCHIVE]
+            </button>
+          )}
           <button
             onClick={handleDelete}
             className="cli-button text-xs text-red-400/70 hover:text-red-400 hover:bg-red-900/10 transition-colors"

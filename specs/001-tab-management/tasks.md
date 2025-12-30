@@ -72,18 +72,18 @@
 
 ### Implementation for User Story 1
 
-- [ ] T029 [P] [US1] Create Header component in src/components/Header.tsx with title and blinking cursor animation
-- [ ] T030 [P] [US1] Create EmptyState component in src/components/EmptyState.tsx for when no tabs exist
-- [ ] T031 [US1] Create InputForm component in src/components/InputForm.tsx with URL and title inputs
-- [ ] T032 [US1] Add URL validation to InputForm with error message display
-- [ ] T033 [US1] Add Cmd/Ctrl+Enter keyboard shortcut to InputForm to trigger save
-- [ ] T034 [US1] Connect InputForm to TabContext.createTab with domain auto-extraction when title empty
-- [ ] T035 [US1] Create TabItem component in src/components/TabItem.tsx displaying url, title, timestamp
-- [ ] T036 [US1] Create TabList component in src/components/TabList.tsx rendering array of TabItem
-- [ ] T037 [US1] Add TabList to App component layout
-- [ ] T038 [US1] Add InputForm to App component layout
-- [ ] T039 [US1] Add EmptyState conditional rendering to TabList when no tabs
-- [ ] T040 [US1] Test persistence: Add tab → close browser → reopen → verify data persists
+- [x] T029 [P] [US1] Create Header component in src/components/Header.tsx with title and blinking cursor animation
+- [x] T030 [P] [US1] Create EmptyState component in src/components/EmptyState.tsx for when no tabs exist
+- [x] T031 [US1] Create InputForm component in src/components/InputForm.tsx with URL and title inputs
+- [x] T032 [US1] Add URL validation to InputForm with error message display
+- [x] T033 [US1] Add Cmd/Ctrl+Enter keyboard shortcut to InputForm to trigger save
+- [x] T034 [US1] Connect InputForm to TabContext.createTab with domain auto-extraction when title empty
+- [x] T035 [US1] Create TabItem component in src/components/TabItem.tsx displaying url, title, timestamp
+- [x] T036 [US1] Create TabList component in src/components/TabList.tsx rendering array of TabItem
+- [x] T037 [US1] Add TabList to App component layout
+- [x] T038 [US1] Add InputForm to App component layout
+- [x] T039 [US1] Add EmptyState conditional rendering to TabList when no tabs
+- [x] T040 [US1] Test persistence: Add tab → close browser → reopen → verify data persists
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -97,21 +97,21 @@
 
 ### Implementation for User Story 5
 
-- [ ] T041 [P] [US5] Add delete button to TabItem component in src/components/TabItem.tsx
-- [ ] T042 [P] [US5] Add archive button to TabItem component in src/components/TabItem.tsx
-- [ ] T043 [US5] Connect delete button to TabContext.deleteTab
-- [ ] T044 [US5] Connect archive button to TabContext.archiveTab
-- [ ] T045 [US5] Add checkbox for batch selection to TabItem component
-- [ ] T046 [US5] Add batch selection state management to TabList component in src/components/TabList.tsx
-- [ ] T047 [US5] Implement batchDeleteTabs function in src/context/TabContext.tsx
-- [ ] T048 [US5] Implement batchArchiveTabs function in src/context/TabContext.tsx
-- [ ] T049 [US5] Add batch delete button to TabList with multi-select support
-- [ ] T050 [US5] Add batch archive button to TabList with multi-select support
-- [ ] T051 [US5] Create ArchiveView component in src/components/ArchiveView.tsx displaying archived tabs
-- [ ] T052 [US5] Add restore button to archived TabItem instances
-- [ ] T053 [US5] Connect restore button to TabContext.restoreTab
-- [ ] T054 [US5] Add view toggle to App component to switch between active and archive views
-- [ ] T055 [US5] Update EmptyState to show different messages for active vs archive views
+- [x] T041 [P] [US5] Add delete button to TabItem component in src/components/TabItem.tsx
+- [x] T042 [P] [US5] Add archive button to TabItem component in src/components/TabItem.tsx
+- [x] T043 [US5] Connect delete button to TabContext.deleteTab
+- [x] T044 [US5] Connect archive button to TabContext.archiveTab
+- [x] T045 [US5] Add checkbox for batch selection to TabItem component
+- [x] T046 [US5] Add batch selection state management to TabList component in src/components/TabList.tsx
+- [x] T047 [US5] Implement batchDeleteTabs function in src/context/TabContext.tsx (completed in Phase 2)
+- [x] T048 [US5] Implement batchArchiveTabs function in src/context/TabContext.tsx (completed in Phase 2)
+- [x] T049 [US5] Add batch delete button to TabList with multi-select support
+- [x] T050 [US5] Add batch archive button to TabList with multi-select support
+- [x] T051 [US5] Create ArchiveView component in src/components/ArchiveView.tsx displaying archived tabs (not needed - using view toggle instead)
+- [x] T052 [US5] Add restore button to archived TabItem instances
+- [x] T053 [US5] Connect restore button to TabContext.restoreTab
+- [x] T054 [US5] Add view toggle to App component to switch between active and archive views
+- [x] T055 [US5] Update EmptyState to show different messages for active vs archive views
 
 **Checkpoint**: At this point, User Stories 1 AND 5 should both work independently
 
