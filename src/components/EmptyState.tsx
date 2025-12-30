@@ -1,7 +1,50 @@
 import { useTabContext } from '../context/TabContext';
 
 export function EmptyState() {
-  const { showArchived } = useTabContext();
+  const { showArchived, searchTerm, selectedCategories, tabs, setSearchTerm, setSelectedCategories } = useTabContext();
+
+  // Check if we're in a filtered state with no results
+  const hasActiveFilters = searchTerm.length > 0 || selectedCategories.length > 0;
+  const hasAnyTabs = tabs.length > 0;
+
+  // No results due to search/filter
+  if (hasActiveFilters && hasAnyTabs) {
+    return (
+      <div className="border border-terminal-green/20 p-12 text-center space-y-4">
+        <div className="text-terminal-green-dim text-lg">
+          <span className="text-glow">&gt;</span> NO RESULTS FOUND
+        </div>
+        <div className="text-sm text-terminal-green-dim/60 space-y-2">
+          {searchTerm && (
+            <p>No tabs match search term: <span className="text-terminal-green">"{searchTerm}"</span></p>
+          )}
+          {selectedCategories.length > 0 && (
+            <p>No tabs in selected categories: <span className="text-terminal-green">
+              {selectedCategories.map(c => `#${c}`).join(', ')}
+            </span></p>
+          )}
+          <div className="pt-2 flex gap-3 justify-center">
+            {searchTerm && (
+              <button
+                onClick={() => setSearchTerm('')}
+                className="cli-button text-xs hover:bg-terminal-green/10"
+              >
+                [CLEAR SEARCH]
+              </button>
+            )}
+            {selectedCategories.length > 0 && (
+              <button
+                onClick={() => setSelectedCategories([])}
+                className="cli-button text-xs hover:bg-terminal-green/10"
+              >
+                [CLEAR FILTERS]
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (showArchived) {
     return (
