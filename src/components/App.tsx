@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import { TabProvider, useTabContext } from '../context/TabContext'
+import { Header } from './Header'
+import { InputForm } from './InputForm'
+import { TabList } from './TabList'
 
 function AppContent() {
   const { tabs, filteredTabs, allCategories } = useTabContext()
@@ -51,65 +54,29 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-terminal-bg text-terminal-green font-mono relative scanlines crt-screen crt-noise scan-line">
-      <div className="boot-animation">
+      <div className="boot-animation pb-16">
         {/* Header */}
-        <header className="border-b border-terminal-green/30 px-6 py-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-glow-strong flex items-center gap-2">
-              <span className="text-terminal-green-bright">TAB_PARKING_LOT</span>
-              <span className="text-terminal-green-dim">//</span>
-              <span className="cursor-blink">_</span>
-            </h1>
-            <div className="text-sm text-terminal-green-dim tabular-nums">
-              {new Date().toLocaleTimeString('en-US', { hour12: false })}
-            </div>
-          </div>
-        </header>
+        <Header />
 
         {/* Main Content */}
         <main className="max-w-7xl mx-auto px-6 py-8">
           <div className="space-y-6">
-            {/* Welcome Message */}
-            <div className="text-glow space-y-2">
-              <p className="text-terminal-green-bright">
-                &gt; SYSTEM READY. AWAITING COMMANDS...
-              </p>
-              <p className="text-terminal-green-dim text-sm">
-                Tab Parking Lot v1.0.0 | LocalStorage Initialized
-              </p>
-            </div>
+            {/* Input Form */}
+            <InputForm />
 
-            {/* Status Display */}
-            <div className="border border-terminal-green/20 p-6 space-y-4">
-              <div className="text-terminal-green-dim">
-                <span className="text-terminal-green-bright">[PHASE 2 COMPLETE]</span>
-                <ul className="mt-2 space-y-1 text-sm ml-4">
-                  <li>✓ TypeScript types defined</li>
-                  <li>✓ Constants and utilities created</li>
-                  <li>✓ LocalStorage integration active</li>
-                  <li>✓ TabContext with full CRUD operations</li>
-                  <li>✓ Filtering and search memoized</li>
-                  <li>✓ Export/import functionality ready</li>
-                </ul>
+            {/* Tab List */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm text-terminal-green-bright">
+                  <span className="text-glow">&gt;</span> PARKED TABS ({filteredTabs.length})
+                </h2>
+                {tabs.length > 0 && (
+                  <div className="text-xs text-terminal-green-dim/60">
+                    {tabs.filter(t => !t.isArchived).length} active | {tabs.filter(t => t.isArchived).length} archived
+                  </div>
+                )}
               </div>
-              <div className="mt-4 pt-4 border-t border-terminal-green/20">
-                <p className="text-sm text-terminal-green-dim">
-                  Foundation ready - User story implementation can now begin
-                </p>
-              </div>
-            </div>
-
-            {/* Example of CLI-style buttons */}
-            <div className="flex gap-3 items-center">
-              <button className="cli-button">
-                [SAVE TAB]
-              </button>
-              <button className="cli-button">
-                [VIEW ARCHIVE]
-              </button>
-              <button className="cli-button">
-                [EXPORT]
-              </button>
+              <TabList tabs={filteredTabs} />
             </div>
           </div>
         </main>

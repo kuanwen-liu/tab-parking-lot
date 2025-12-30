@@ -1,0 +1,149 @@
+import { useState } from 'react';
+import type { TabEntry } from '../types/tab.types';
+import { useTabContext } from '../context/TabContext';
+import { extractDomain } from '../utils/urlUtils';
+
+interface TabItemProps {
+  tab: TabEntry;
+}
+
+export function TabItem({ tab }: TabItemProps) {
+  const { updateTab, deleteTab, archiveTab } = useTabContext();
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleOpen = () => {
+    try {
+      window.open(tab.url, '_blank');
+    } catch (error) {
+      console.error('Failed to open tab:', error);
+      alert('Failed to open URL. Please check your browser settings.');
+    }
+  };
+
+  const handleArchive = () => {
+    archiveTab(tab.id);
+  };
+
+  const handleDelete = () => {
+    if (window.confirm(`Delete tab: ${tab.title}?`)) {
+      deleteTab(tab.id);
+    }
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return 'just now';
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  };
+
+  return (
+    <div className="border border-terminal-green/20 p-4 hover:border-terminal-green/40 transition-colors group">
+      {/* Header Row */}
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1 min-w-0">
+          {/* Title */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-terminal-green-dim hover:text-terminal-green text-xs"
+              title={isExpanded ? 'Collapse' : 'Expand'}
+            >
+              [{isExpanded ? '-' : '+'}]
+            </button>
+            <h3 className="text-terminal-green text-glow font-semibold truncate">
+              {tab.title}
+            </h3>
+          </div>
+
+          {/* URL and Domain */}
+          <div className="mt-1 ml-7 text-xs text-terminal-green-dim/70 truncate">
+            <span className="text-terminal-green-dim">&gt;</span> {extractDomain(tab.url)}
+          </div>
+
+          {/* Categories */}
+          {tab.categories.length > 0 && (
+            <div className="mt-2 ml-7 flex gap-2 flex-wrap">
+              {tab.categories.map((cat, idx) => (
+                <span
+                  key={idx}
+                  className="text-xs px-2 py-0.5 border border-terminal-green/30 text-terminal-green-dim"
+                >
+                  #{cat}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex gap-2 items-start">
+          <button
+            onClick={handleOpen}
+            className="cli-button text-xs hover:bg-terminal-green/10 transition-colors"
+            title="Open in new tab"
+          >
+            [OPEN]
+          </button>
+          <button
+            onClick={handleArchive}
+            className="cli-button text-xs text-terminal-green-dim hover:text-terminal-green hover:bg-terminal-green/5 transition-colors"
+            title="Archive tab"
+          >
+            [ARCHIVE]
+          </button>
+          <button
+            onClick={handleDelete}
+            className="cli-button text-xs text-red-400/70 hover:text-red-400 hover:bg-red-900/10 transition-colors"
+            title="Delete permanently"
+          >
+            [DELETE]
+          </button>
+        </div>
+      </div>
+
+      {/* Expanded Details */}
+      {isExpanded && (
+        <div className="mt-3 ml-7 pt-3 border-t border-terminal-green/10 space-y-2">
+          {/* Full URL */}
+          <div className="text-xs">
+            <span className="text-terminal-green-dim">URL:</span>{' '}
+            <a
+              href={tab.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-terminal-green/80 hover:text-terminal-green underline break-all"
+            >
+              {tab.url}
+            </a>
+          </div>
+
+          {/* Notes */}
+          {tab.notes && (
+            <div className="text-xs">
+              <span className="text-terminal-green-dim">Notes:</span>{' '}
+              <span className="text-terminal-green-dim/80">{tab.notes}</span>
+            </div>
+          )}
+
+          {/* Metadata */}
+          <div className="text-xs text-terminal-green-dim/50 space-y-0.5">
+            <div>Created: {formatDate(tab.createdAt)}</div>
+            {tab.createdAt !== tab.updatedAt && (
+              <div>Updated: {formatDate(tab.updatedAt)}</div>
+            )}
+            <div className="font-mono text-[10px]">ID: {tab.id.slice(0, 8)}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
