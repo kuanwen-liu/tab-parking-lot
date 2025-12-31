@@ -1,5 +1,4 @@
-import { useState, useCallback, memo } from 'react';
-import type { CSSProperties } from 'react';
+import { useState, useCallback } from 'react';
 import { List, RowComponentProps } from 'react-window';
 import type { TabEntry } from '../types/tab.types';
 import { TabItem } from './TabItem';
@@ -16,11 +15,6 @@ export function TabList({ tabs, focusedTabIndex = -1 }: TabListProps) {
   const { batchDeleteTabs, batchArchiveTabs, openAllTabs } = useTabContext();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [batchMode, setBatchMode] = useState(false);
-
-  // Show empty state if no tabs
-  if (tabs.length === 0) {
-    return <EmptyState />;
-  }
 
   const handleSelect = useCallback((id: string, selected: boolean) => {
     setSelectedIds(prev => {
@@ -68,6 +62,11 @@ export function TabList({ tabs, focusedTabIndex = -1 }: TabListProps) {
     setBatchMode(false);
     setSelectedIds(new Set());
   }, []);
+
+  // Show empty state if no tabs (after all hooks)
+  if (tabs.length === 0) {
+    return <EmptyState />;
+  }
 
   // Use virtualization for large lists (100+ tabs)
   if (tabs.length >= VIRTUALIZATION_THRESHOLD) {
